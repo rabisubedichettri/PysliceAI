@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero card">
+  <h1>Learn Python list indexing and slicing</h1>
+  <p>PySlice AI does more than mark your answers. When an answer is wrong, it works out <em>which misunderstanding</em> probably produced it,
+     asks a follow-up question to check, explains its reasoning, and adapts your learning path.</p>
+  <form method="post" class="login">
+    <label for="name">Your name or nickname</label>
+    <input id="name" name="name" maxlength="40" required placeholder="e.g. learner42" value="{{ name or '' }}">
+    <button type="submit">Start learning</button>
+  </form>
+  <p class="muted">Prototype for coursework: no password is used, so do not enter personal data.</p>
+</section>
+{% endblock %}

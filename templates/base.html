@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PySlice AI{% block title %}{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="{{ url_for('index') }}">PySlice <span>AI</span></a>
+  <nav>
+    <a href="{{ url_for('learn') }}">Learn</a>
+    <a href="{{ url_for('playground') }}">Playground</a>
+    <a href="{{ url_for('dashboard') }}">Dashboard</a>
+    <a href="{{ url_for('ontology') }}">Ontology</a>
+    {% if name %}<span class="who">{{ name }} · <a href="{{ url_for('logout') }}">log out</a></span>{% endif %}
+  </nav>
+</header>
+<main>{% block content %}{% endblock %}</main>
+<footer>PySlice AI prototype — ontology-based ITS for Python list indexing and slicing.</footer>
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+{% block scripts %}{% endblock %}
+</body>
+</html>

@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %} · Learn{% endblock %}
+{% block content %}
+<div class="layout">
+  <section class="card" id="question-card">
+    <div class="row between">
+      <span class="pill" id="q-kind">loading…</span>
+      <label class="small">Practise a topic:
+        <select id="concept-select">
+          <option value="">Adaptive (recommended)</option>
+          {% for cid, label in concepts %}<option value="{{ cid }}">{{ label }}</option>{% endfor %}
+        </select>
+      </label>
+    </div>
+    <p class="reason" id="q-reason"></p>
+    <pre class="code" id="q-code"></pre>
+    <div id="q-viz" class="viz"></div>
+    <form id="answer-form" class="row">
+      <input id="answer" autocomplete="off" placeholder="Type the output, e.g. [20, 40] or 30 or IndexError" required>
+      <button type="submit">Check</button>
+    </form>
+    <p class="muted small">Write lists with brackets, strings with quotes, and errors by name (IndexError / ValueError).</p>
+  </section>
+
+  <section class="card hidden" id="result-card">
+    <h2 id="verdict"></h2>
+    <p id="answers"></p>
+    <div id="diagnosis"></div>
+    <h3>How Python computes it</h3>
+    <div id="r-viz" class="viz"></div>
+    <ol id="steps" class="steps"></ol>
+    <div id="activities"></div>
+    <details id="why"><summary>Why did the tutor decide this? (explainable reasoning)</summary>
+      <ol id="reasoning" class="reasoning"></ol>
+    </details>
+    <p id="progress" class="small"></p>
+    <p id="followup" class="followup hidden"></p>
+    <button id="next">Next question</button>
+  </section>
+</div>
+{% endblock %}
+{% block scripts %}<script>initLearn();</script>{% endblock %}

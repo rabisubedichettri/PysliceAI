@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %} · Ontology{% endblock %}
+{% block content %}
+<section class="card">
+  <h1>Domain ontology (loaded from pyslice.owl)</h1>
+  <p>{{ kb.concepts|length }} concepts · {{ kb.misconceptions|length }} misconceptions · {{ kb.activities|length }} activities · {{ kb.questions|length }} questions.
+  Reasoner: {% if report.ran %}Pellet ran — ontology {{ 'consistent' if report.consistent else 'INCONSISTENT' }}{% else %}not run (start with PYSLICE_REASON=1){% endif %}.</p>
+  {% if report.ran and report.consistent %}
+  <p class="small">Inferred <b>AdvancedConcept</b>: {{ report.advanced_concepts|join(', ') }}. Inferred DiagnosticQuestion instances: {{ report.diagnostic_questions }}.
+  SWRL demo — DemoStudent recommendedActivity: {{ report.swrl_demo.recommendedActivity|join(', ') }}; needsReview: {{ report.swrl_demo.needsReview|join(', ') }}.</p>
+  {% endif %}
+</section>
+<section class="card">
+  <h2>Concepts and prerequisites</h2>
+  <table><tr><th>Concept</th><th>Description</th><th>hasPrerequisite</th></tr>
+  {% for cid in order %}{% set c = kb.concepts[cid] %}
+    <tr><td><b>{{ c.label }}</b></td><td>{{ c.description }}</td><td>{{ kb.direct_prerequisites(cid)|join(', ') }}</td></tr>{% endfor %}
+  </table>
+</section>
+<section class="card">
+  <h2>Misconceptions</h2>
+  <table><tr><th>Misconception</th><th>affectsConcept</th><th>Explanation</th><th>remediatedBy</th></tr>
+  {% for m in kb.misconceptions.values() %}
+    <tr><td><b>{{ m.label }}</b><div class="small muted">{{ m.description }}</div></td><td>{{ m.concept }}</td>
+      <td>{{ m.explanation }}</td><td>{{ kb.activities[m.activity].label }}</td></tr>{% endfor %}
+  </table>
+</section>
+{% endblock %}

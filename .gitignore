@@ -1,0 +1,38 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Secrets and local settings
+.env
+.env.*
+!.env.example
+
+# Temporary database files (pyslice.db itself is kept in the repository)
+*.db-journal
+*.db-wal
+*.db-shm
+
+# Logs
+*.log
+
+# Protégé local catalogue
+catalog-v001.xml
+
+# Word lock and temporary files
+~$*
+~WRL*.tmp
+
+# Editors and operating system
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini

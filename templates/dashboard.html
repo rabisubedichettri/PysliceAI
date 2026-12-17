@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %} · Dashboard{% endblock %}
+{% block content %}
+<div class="grid">
+  <section class="card">
+    <h2>{{ d.student.name }}</h2>
+    <p class="stat"><b>{{ d.student.xp }}</b> XP · streak <b>{{ d.student.streak }}</b></p>
+    <h3>Badges</h3>
+    {% if d.badges %}<ul class="badges">{% for b in d.badges %}<li>🏅 {{ b }}</li>{% endfor %}</ul>
+    {% else %}<p class="muted">No badges yet.</p>{% endif %}
+  </section>
+  <section class="card">
+    <h3>Misconceptions detected</h3>
+    {% if d.misconceptions %}
+    <table><tr><th>Misconception</th><th>Concept</th><th>Evidence</th><th>Status</th></tr>
+      {% for m in d.misconceptions %}<tr><td>{{ m.label }}</td><td>{{ m.concept }}</td><td>{{ m.evidence }}</td>
+        <td><span class="status {{ m.status }}">{{ m.status }}</span></td></tr>{% endfor %}
+    </table>
+    {% else %}<p class="muted">None detected yet.</p>{% endif %}
+  </section>
+</div>
+<section class="card">
+  <h3>Concept mastery (Bayesian Knowledge Tracing), in prerequisite order</h3>
+  <table class="mastery">
+    {% for c in d.path %}
+    <tr class="{{ 'locked' if not c.unlocked else '' }}">
+      <td>{{ c.label }}{% if not c.unlocked %} 🔒{% endif %}<div class="small muted">{% if c.prerequisites %}needs: {{ c.prerequisites|join(', ') }}{% endif %}</div></td>
+      <td class="barcell"><div class="bar"><div style="width: {{ (c.p*100)|round|int }}%" class="{{ 'done' if c.mastered else '' }}"></div></div></td>
+      <td>{{ (c.p*100)|round|int }}%{% if c.mastered %} ✔{% endif %}</td>
+    </tr>{% endfor %}
+  </table>
+</section>
+<section class="card">
+  <h3>Recent attempts</h3>
+  <table><tr><th>Question</th><th>Concept</th><th>Answer</th><th>Result</th><th>Hypotheses</th></tr>
+  {% for a in d.recent %}<tr><td><code>{{ a.question }}</code></td><td>{{ a.concept }}</td><td><code>{{ a.answer }}</code></td>
+    <td>{{ '✔' if a.correct else '✘' }}</td><td>{{ a.hypotheses|join(', ') }}</td></tr>{% endfor %}
+  </table>
+</section>
+{% endblock %}

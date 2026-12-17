@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %} · Playground{% endblock %}
+{% block content %}
+<section class="card">
+  <h1>Slicing playground</h1>
+  <p>Try any index or slice and watch how Python walks the list. Nothing here is graded.</p>
+  <form id="play-form" class="row wrap">
+    <label>a = <input id="play-values" value="[10, 20, 30, 40, 50]" size="28"></label>
+    <label>expression <input id="play-code" value="a[1:4:2]" size="14"></label>
+    <button type="submit">Visualise</button>
+  </form>
+  <p id="play-error" class="error"></p>
+  <pre class="code" id="play-result"></pre>
+  <div id="play-viz" class="viz"></div>
+  <ol id="play-steps" class="steps"></ol>
+</section>
+{% endblock %}
+{% block scripts %}<script>initPlayground();</script>{% endblock %}
