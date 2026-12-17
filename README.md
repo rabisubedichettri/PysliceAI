@@ -75,6 +75,5 @@ You should see `47 passed`.
 | `python` is not recognised | Install Python from <https://www.python.org/downloads/> and tick "Add Python to PATH" |
 | `No module named flask` or `owlready2` | Repeat step 2 |
 | Port 5000 is already in use | Run `$env:PORT=5001`, start the app again and open <http://127.0.0.1:5001> |
-| `pyslice.owl not found` | Run `.venv\Scripts\python ontology/build_ontology.py` |
-| Docker cannot connect to the Docker API | Start Docker Desktop and wait until it is ready |
+
 | You want to clear all learner progress (without Docker) | Stop the app and delete `pyslice.db` |
